@@ -1,0 +1,9 @@
+# Installed packages
+node_modules/
+
+# Made on every test run
+cypress/screenshots/
+cypress/videos/
+
+# macOS folder settings
+.DS_Store
