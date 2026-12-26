@@ -1,0 +1,15 @@
+{
+  "name": "cypress-saucedemo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "End-to-end tests for SauceDemo (https://www.saucedemo.com), a practice shop site, written with Cypress.",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run"
+  },
+  "author": "Elliot Yates",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "cypress": "^16.7.0"
+  }
+}
