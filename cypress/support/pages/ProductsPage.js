@@ -1,9 +1,72 @@
-import * as selectors from '../selectors/products';
+import * as selectors from '../selectors/products.selectors';
+
+const compareNames = (a, b) => a.localeCompare(b);
+const comparePrices = (a, b) => a - b;
+const getTexts = ($items) => [...$items].map((item) => item.textContent);
+
+// Fails on an unexpected price format. Otherwise every price could become NaN,
+// and a list of NaN values always looks sorted.
+const toPrice = (text) => {
+  expect(text).to.match(/^\$\d+(\.\d+)?$/);
+  return Number(text.replace('$', ''));
+};
 
 class ProductsPage {
+  // The site serves this page with a 404 status when it is opened directly,
+  // so follow visit() with shouldBeOpen() to prove it loaded.
+  visit(path) {
+    cy.visit(path, { failOnStatusCode: false });
+  }
+
   shouldBeOpen({ path, title }) {
     cy.location('pathname').should('eq', path);
     cy.get(selectors.pageTitle).should('have.text', title);
+  }
+
+  // Saves the product names first, so the order checks can spot missing products.
+  sortBy(option) {
+    cy.get(selectors.productName).then(getTexts).as('namesBeforeSort');
+    cy.get(selectors.sortDropdown).select(option);
+  }
+
+  shouldBeSortedByNameAscending() {
+    this.shouldBeInOrder(selectors.productName, String, compareNames);
+  }
+
+  shouldBeSortedByNameDescending() {
+    this.shouldBeInOrder(selectors.productName, String, (a, b) => compareNames(b, a));
+  }
+
+  shouldBeSortedByPriceAscending() {
+    this.shouldBeInOrder(selectors.productPrice, toPrice, comparePrices);
+  }
+
+  shouldBeSortedByPriceDescending() {
+    this.shouldBeInOrder(selectors.productPrice, toPrice, (a, b) => comparePrices(b, a));
+  }
+
+  // Call after sortBy(). Checks that every product is still listed, then compares
+  // the values on the page with a sorted copy of themselves.
+  shouldBeInOrder(selector, parse, compare) {
+    cy.get('@namesBeforeSort').then((namesBefore) => {
+      cy.get(selectors.product).should(($products) => {
+        const names = getTexts($products.find(selectors.productName));
+        const values = getTexts($products.find(selector)).map((text) => parse(text));
+
+        expect(names).to.have.length.greaterThan(1);
+        expect(names).to.have.members(namesBefore);
+        expect(values).to.have.length(names.length);
+        expect(values).to.deep.equal([...values].sort(compare));
+      });
+    });
+  }
+
+  addFirstAvailableProduct() {
+    cy.get(selectors.addToCartButton).first().click();
+  }
+
+  removeFirstProductInCart() {
+    cy.get(selectors.removeButton).first().click();
   }
 }
 
