@@ -7,3 +7,6 @@ cypress/videos/
 
 # macOS folder settings
 .DS_Store
+
+# Local password, never commit
+cypress.env.json
