@@ -4,8 +4,12 @@
   "private": true,
   "description": "End-to-end tests for SauceDemo (https://www.saucedemo.com), a practice shop site, written with Cypress.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "cy:open": "cypress open",
+    "test": "cypress run"
   },
   "author": "Elliot Yates",
-  "license": "UNLICENSED"
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "cypress": "^16.7.0"
+  }
 }
