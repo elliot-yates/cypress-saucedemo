@@ -1,4 +1,7 @@
-import * as selectors from '../selectors/login';
+import * as selectors from '../selectors/login.selectors';
+
+// Cookie the site sets after a successful login.
+const sessionCookie = 'session-username';
 
 class LoginPage {
   visit() {
@@ -20,6 +23,23 @@ class LoginPage {
       }
       this.login(username, password);
     });
+  }
+
+  // Logs in once, then reuses the saved login in later tests. Cypress logs in
+  // again if the cookie is missing or has expired.
+  loginWithSession(username) {
+    cy.session(
+      username,
+      () => {
+        this.visit();
+        this.loginAs(username);
+      },
+      {
+        validate: () => {
+          cy.getCookie(sessionCookie).should('have.property', 'value', username);
+        },
+      },
+    );
   }
 
   shouldShowError(message) {
