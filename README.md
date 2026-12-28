@@ -1,6 +1,6 @@
 # cypress-saucedemo
 
-[![Tests](https://github.com/elliot-yates/cypress-saucedemo/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/elliot-yates/cypress-saucedemo/actions/workflows/tests.yml)
+[![Latest Test Run](https://github.com/elliot-yates/cypress-saucedemo/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/elliot-yates/cypress-saucedemo/actions/workflows/tests.yml)
 
 End-to-end tests for SauceDemo (https://www.saucedemo.com), a practice shop site, written with Cypress.
 
