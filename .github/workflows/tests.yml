@@ -1,4 +1,4 @@
-name: Tests
+name: Latest Test Run
 
 on:
   pull_request:
