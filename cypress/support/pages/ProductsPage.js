@@ -61,8 +61,17 @@ class ProductsPage {
     });
   }
 
+  // Adds the first available product and yields its name and price.
   addFirstAvailableProduct() {
-    cy.get(selectors.addToCartButton).first().click();
+    return cy.get(selectors.addToCartButton).first().then(($button) => {
+      const $product = $button.closest(selectors.product);
+      const product = {
+        name: $product.find(selectors.productName).text(),
+        price: $product.find(selectors.productPrice).text(),
+      };
+
+      return cy.wrap($button).click().then(() => product);
+    });
   }
 
   removeFirstProductInCart() {

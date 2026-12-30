@@ -8,6 +8,7 @@ End-to-end tests for SauceDemo (https://www.saucedemo.com), a practice shop site
 
 - Login: successful login, wrong password and locked-out user
 - Products: sorting by name and price, and the cart badge
+- Cart: product details, removing a product and continuing to shop
 
 ## Set the password
 

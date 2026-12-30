@@ -12,5 +12,9 @@
       "priceAscending": "Price (low to high)",
       "priceDescending": "Price (high to low)"
     }
+  },
+  "cart": {
+    "path": "/cart.html",
+    "title": "Your Cart"
   }
 }
