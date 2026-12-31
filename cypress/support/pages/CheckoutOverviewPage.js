@@ -27,7 +27,9 @@ class CheckoutOverviewPage {
 
   // Yields the time the order was placed.
   placeOrder() {
-    return cy.get(selectors.finishButton).click().then(() => Date.now());
+    cy.get(selectors.finishButton).click();
+    // Read the time inside .then(), so it runs after the click.
+    return cy.wrap(null).then(() => Date.now());
   }
 
   cancel() {
