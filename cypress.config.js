@@ -1,4 +1,5 @@
 const { defineConfig } = require("cypress");
+const downloadTasks = require("./cypress/tasks/downloads");
 
 module.exports = defineConfig({
   e2e: {
@@ -10,7 +11,7 @@ module.exports = defineConfig({
       openMode: 0,
     },
     setupNodeEvents(on, config) {
-      // implement node event listeners here
+      on("task", downloadTasks(config.downloadsFolder));
     },
   },
 });

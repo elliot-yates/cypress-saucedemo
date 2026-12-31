@@ -10,6 +10,7 @@
   "author": "Elliot Yates",
   "license": "UNLICENSED",
   "devDependencies": {
-    "cypress": "^16.7.0"
+    "cypress": "^16.7.0",
+    "unpdf": "^3.1.1"
   }
 }

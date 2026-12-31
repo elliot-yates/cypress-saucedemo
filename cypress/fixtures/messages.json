@@ -42,5 +42,14 @@
     "title": "Checkout: Complete!",
     "header": "Thank you for your order!",
     "text": "Your order has been dispatched, and will arrive just as fast as the pony can get there!"
+  },
+  "orderReceipt": {
+    "title": "Order Receipt",
+    "productsHeading": "DESCRIPTION PRICE",
+    "totalLabels": {
+      "itemTotal": "Item total $",
+      "tax": "Tax $",
+      "total": "Total $"
+    }
   }
 }

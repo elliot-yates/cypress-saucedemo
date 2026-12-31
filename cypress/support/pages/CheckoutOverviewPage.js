@@ -1,5 +1,5 @@
 import * as selectors from '../selectors/checkoutOverview.selectors';
-import { formatCents, toCents, toPrice } from '../utils/prices';
+import { calculateTotals, formatCents } from '../utils/prices';
 import cartItems from './components/CartItems';
 
 class CheckoutOverviewPage {
@@ -17,19 +17,17 @@ class CheckoutOverviewPage {
     cy.get(selectors.shippingInformation).should('have.text', shipping);
   }
 
-  // Works out the totals from the product prices. Uses whole cents to avoid
-  // decimal rounding errors.
   shouldShowTotals({ products, taxRate, labels }) {
-    const itemTotal = products.reduce((sum, { price }) => sum + toCents(toPrice(price)), 0);
-    const tax = Math.round(itemTotal * taxRate);
+    const { itemTotal, tax, total } = calculateTotals(products, taxRate);
 
     cy.get(selectors.itemTotal).should('have.text', labels.itemTotal + formatCents(itemTotal));
     cy.get(selectors.tax).should('have.text', labels.tax + formatCents(tax));
-    cy.get(selectors.total).should('have.text', labels.total + formatCents(itemTotal + tax));
+    cy.get(selectors.total).should('have.text', labels.total + formatCents(total));
   }
 
+  // Yields the time the order was placed.
   placeOrder() {
-    cy.get(selectors.finishButton).click();
+    return cy.get(selectors.finishButton).click().then(() => Date.now());
   }
 
   cancel() {

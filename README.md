@@ -6,10 +6,11 @@ End-to-end tests for SauceDemo (https://www.saucedemo.com), a practice shop site
 
 ## What's covered
 
-- Login: successful login, wrong password and locked-out user
+- Login: successful login, wrong password, and locked-out user
 - Products: sorting by name and price, and the cart badge
-- Cart: product details, removing a product and continuing to shop
-- Checkout: customer details, order totals and placing an order
+- Cart: product details, removing a product, and continuing to shop
+- Checkout: customer details, order totals, and placing an order
+- PDF receipt: filename, customer, products, and pricing total details
 
 ## Set the password
 
