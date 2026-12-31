@@ -11,6 +11,10 @@ class CheckoutCompletePage {
     cy.get(selectors.confirmationText).should('have.text', text);
   }
 
+  generatePdf() {
+    cy.get(selectors.generatePdfButton).click();
+  }
+
   backHome() {
     cy.get(selectors.backHomeButton).click();
   }

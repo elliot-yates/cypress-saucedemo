@@ -2,6 +2,7 @@
 node_modules/
 
 # Made on every test run
+cypress/downloads/
 cypress/screenshots/
 cypress/videos/
 
