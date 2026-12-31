@@ -10,3 +10,11 @@ export const toCents = (price) => Math.round(price * 100);
 
 // Turns 2999 into "29.99".
 export const formatCents = (cents) => (cents / 100).toFixed(2);
+
+// Works out the order totals, in whole cents, from the product prices.
+export const calculateTotals = (products, taxRate) => {
+  const itemTotal = products.reduce((sum, { price }) => sum + toCents(toPrice(price)), 0);
+  const tax = Math.round(itemTotal * taxRate);
+
+  return { itemTotal, tax, total: itemTotal + tax };
+};
