@@ -35,4 +35,6 @@ npm test
 
 To open the Cypress app instead, run `npm run cy:open`.
 
-GitHub Actions also runs the tests on every pull request and every push to `main`.
+To check the code with ESLint, run `npm run lint`.
+
+GitHub Actions runs ESLint and the tests on every pull request and every push to `main`.
