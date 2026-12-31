@@ -64,7 +64,8 @@ class ProductsPage {
         price: $product.find(selectors.productPrice).text(),
       };
 
-      return cy.wrap($button).click().then(() => product);
+      cy.wrap($button).click();
+      return cy.wrap(product);
     });
   }
 
