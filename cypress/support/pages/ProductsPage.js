@@ -1,15 +1,9 @@
 import * as selectors from '../selectors/products.selectors';
+import { toPrice } from '../utils/prices';
 
 const compareNames = (a, b) => a.localeCompare(b);
 const comparePrices = (a, b) => a - b;
 const getTexts = ($items) => [...$items].map((item) => item.textContent);
-
-// Fails on an unexpected price format. Otherwise every price could become NaN,
-// and a list of NaN values always looks sorted.
-const toPrice = (text) => {
-  expect(text).to.match(/^\$\d+(\.\d+)?$/);
-  return Number(text.replace('$', ''));
-};
 
 class ProductsPage {
   // The site serves this page with a 404 status when it is opened directly,
@@ -72,6 +66,19 @@ class ProductsPage {
 
       return cy.wrap($button).click().then(() => product);
     });
+  }
+
+  // Adds several different products and yields a list of their names and prices.
+  addFirstAvailableProducts(count) {
+    const products = [];
+
+    for (let i = 0; i < count; i++) {
+      this.addFirstAvailableProduct().then((product) => {
+        products.push(product);
+      });
+    }
+
+    return cy.wrap(products);
   }
 
   removeFirstProductInCart() {

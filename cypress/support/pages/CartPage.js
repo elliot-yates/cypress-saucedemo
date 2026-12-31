@@ -1,4 +1,5 @@
 import * as selectors from '../selectors/cart.selectors';
+import cartItems from './components/CartItems';
 
 class CartPage {
   shouldBeOpen({ path, title }) {
@@ -6,24 +7,12 @@ class CartPage {
     cy.get(selectors.pageTitle).should('have.text', title);
   }
 
-  // Pass one or more products. Fails if any are missing or extra, in any order.
   shouldContainOnly(...products) {
-    cy.get(selectors.cartItem).should(($items) => {
-      const productsInCart = [...$items].map((item) => {
-        const $item = Cypress.$(item);
-        return {
-          name: $item.find(selectors.itemName).text(),
-          price: $item.find(selectors.itemPrice).text(),
-          quantity: Number($item.find(selectors.itemQuantity).text()),
-        };
-      });
-
-      expect(productsInCart).to.have.deep.members(products);
-    });
+    cartItems.shouldContainOnly(...products);
   }
 
   shouldBeEmpty() {
-    cy.get(selectors.cartItem).should('not.exist');
+    cartItems.shouldBeEmpty();
   }
 
   removeFirstProduct() {
@@ -36,6 +25,10 @@ class CartPage {
 
   continueShopping() {
     cy.get(selectors.continueShoppingButton).click();
+  }
+
+  checkout() {
+    cy.get(selectors.checkoutButton).click();
   }
 }
 
