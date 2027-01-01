@@ -33,8 +33,28 @@ npm ci
 npm test
 ```
 
+This uses Electron, the browser that comes with Cypress. To use another browser you have installed, run `npm run test:chrome`, `npm run test:firefox`, or `npm run test:edge`.
+
 To open the Cypress app instead, run `npm run cy:open`.
 
 To check the code with ESLint, run `npm run lint`.
 
-GitHub Actions runs ESLint and the tests on every pull request and every push to `main`.
+### With Docker
+
+With [Docker](https://www.docker.com/products/docker-desktop/), you don't need Node or any browsers installed. Set the password first, then run the tests in Chrome, Firefox, and Edge at the same time:
+
+```bash
+docker compose up
+```
+
+Each browser prints its own results. `exited with code 0` means all of its tests passed.
+
+To run just one browser, use its name:
+
+```bash
+docker compose run --rm firefox
+```
+
+## GitHub Actions
+
+GitHub Actions runs ESLint, then the tests in Chrome, Firefox, and Edge, on every pull request and every push to `main`.

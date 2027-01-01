@@ -13,6 +13,11 @@ jobs:
   cypress:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    strategy:
+      # Let the other browsers finish if one fails.
+      fail-fast: false
+      matrix:
+        browser: [chrome, firefox, edge]
     steps:
       - name: Check out the code
         uses: actions/checkout@v7
@@ -30,7 +35,7 @@ jobs:
         run: npm run lint
 
       - name: Run Cypress tests
-        run: npm test
+        run: npm run test:${{ matrix.browser }}
         env:
           # The lowercase "password" must match the key in cypress.env.json.
           CYPRESS_password: ${{ secrets.CYPRESS_PASSWORD }}
@@ -39,6 +44,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@v7
         with:
-          name: cypress-screenshots
+          name: cypress-screenshots-${{ matrix.browser }}
           path: cypress/screenshots
           if-no-files-found: ignore

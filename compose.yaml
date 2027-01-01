@@ -1,0 +1,35 @@
+# Runs the tests in Docker, so the browsers don't need to be installed.
+# Keep the image version the same as the Cypress version in package.json.
+x-cypress: &cypress
+  image: cypress/included:16.7.0
+  working_dir: /app
+  volumes:
+    - .:/app
+    # Keeps the container's packages separate from yours.
+    - /app/node_modules
+  entrypoint: ['bash', '-c']
+
+# Each browser gets its own folders, so they can run at the same time.
+services:
+  chrome:
+    <<: *cypress
+    command: ['npm ci && npm run test:chrome']
+    environment:
+      CYPRESS_DOWNLOADS_FOLDER: cypress/downloads/chrome
+      CYPRESS_SCREENSHOTS_FOLDER: cypress/screenshots/chrome
+
+  firefox:
+    <<: *cypress
+    command: ['npm ci && npm run test:firefox']
+    environment:
+      CYPRESS_DOWNLOADS_FOLDER: cypress/downloads/firefox
+      CYPRESS_SCREENSHOTS_FOLDER: cypress/screenshots/firefox
+
+  edge:
+    <<: *cypress
+    # The image only includes Edge for Intel and AMD computers.
+    platform: linux/amd64
+    command: ['npm ci && npm run test:edge']
+    environment:
+      CYPRESS_DOWNLOADS_FOLDER: cypress/downloads/edge
+      CYPRESS_SCREENSHOTS_FOLDER: cypress/screenshots/edge
