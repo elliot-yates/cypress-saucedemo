@@ -42,6 +42,21 @@ class LoginPage {
     );
   }
 
+  // For pages that need a login, where the site should send you back here.
+  // It serves them with a 404 status when they are opened directly.
+  tryToOpen(path) {
+    cy.visit(path, { failOnStatusCode: false });
+  }
+
+  pressBrowserBackButton() {
+    cy.go('back');
+  }
+
+  shouldBeOpen({ path }) {
+    cy.location('pathname').should('eq', path);
+    cy.get(selectors.loginButton).should('be.visible');
+  }
+
   shouldShowError(message) {
     cy.get(selectors.errorMessage).should('have.text', message);
   }
