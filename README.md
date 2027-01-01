@@ -7,6 +7,8 @@ End-to-end tests for SauceDemo (https://www.saucedemo.com), a practice shop site
 ## What's covered
 
 - Login: successful login, wrong password, and locked-out user
+- Access: pages stay locked before logging in and after logging out
+- Menu: opening and closing, page links, and keeping or resetting the cart
 - Products: sorting by name and price, and the cart badge
 - Cart: product details, removing a product, and continuing to shop
 - Checkout: customer details, order totals, and placing an order
