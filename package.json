@@ -6,7 +6,10 @@
   "scripts": {
     "cy:open": "cypress open",
     "lint": "eslint .",
-    "test": "cypress run"
+    "test": "cypress run",
+    "test:chrome": "cypress run --browser chrome",
+    "test:edge": "cypress run --browser edge",
+    "test:firefox": "cypress run --browser firefox"
   },
   "author": "Elliot Yates",
   "license": "UNLICENSED",
