@@ -1,7 +1,12 @@
 {
   "login": {
+    "path": "/",
     "wrongCredentials": "Epic sadface: Username and password do not match any user in this service",
-    "lockedOut": "Epic sadface: Sorry, this user has been locked out."
+    "lockedOut": "Epic sadface: Sorry, this user has been locked out.",
+    "notLoggedIn": "Epic sadface: You can only access '{path}' when you are logged in."
+  },
+  "menu": {
+    "aboutUrl": "https://saucelabs.com/"
   },
   "products": {
     "path": "/inventory.html",
@@ -12,6 +17,18 @@
       "priceAscending": "Price (low to high)",
       "priceDescending": "Price (high to low)"
     }
+  },
+  "productDetails": {
+    "path": "/inventory-item.html"
+  },
+  "dynamicCatalogLazyLoad": {
+    "path": "/dynamic-catalog-lazy-load.html"
+  },
+  "dynamicCatalogSpinner": {
+    "path": "/dynamic-catalog-spinner.html"
+  },
+  "dynamicCatalogSlider": {
+    "path": "/dynamic-catalog-slider.html"
   },
   "cart": {
     "path": "/cart.html",
